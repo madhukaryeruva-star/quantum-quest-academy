@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Quest Academy | Quantum Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050b19;color:#f4f8ff;font-family:Arial,sans-serif;line-height:1.6}
+header{padding:18px 6%;background:#0b1b32;border-bottom:1px solid #42e8ff55;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:bold;color:#42e8ff}
+select{background:#102541;color:white;padding:10px;border:1px solid #42e8ff;border-radius:8px}
+main{max-width:950px;margin:auto;padding:45px 20px}
+h1{text-align:center;font-size:clamp(30px,5vw,48px);margin-bottom:10px}
+h1 span{color:#42e8ff}
+.sub{text-align:center;color:#a9bad3;margin-bottom:35px}
+.panel{background:linear-gradient(145deg,#112847,#091426);border:1px solid #42e8ff55;border-radius:20px;padding:25px;margin-bottom:22px}
+h2{color:#42e8ff;margin-bottom:12px}
+.explain{color:#c1d1e6}
+.state{text-align:center;font-size:64px;color:#42e8ff;text-shadow:0 0 25px #42e8ff;margin:20px}
+.probability{margin:22px 0}
+input[type=range]{width:100%;accent-color:#42e8ff;cursor:pointer}
+.bar{display:flex;height:28px;border-radius:20px;overflow:hidden;background:#182d49;margin:15px 0}
+.zero{background:#4389ff;width:50%;transition:.2s}
+.one{background:#16c9bb;width:50%;transition:.2s}
+.values{display:flex;justify-content:space-between;color:#c5d9eb;font-size:14px}
+button{padding:13px 20px;border:0;border-radius:25px;background:linear-gradient(90deg,#42e8ff,#4389ff);color:#061426;font-weight:bold;cursor:pointer;margin:6px}
+button.secondary{background:transparent;color:#42e8ff;border:1px solid #42e8ff}
+.result{text-align:center;font-size:23px;font-weight:bold;color:#42e8ff;margin:18px 0}
+.note{background:#071426;border-left:3px solid #42e8ff;padding:15px;color:#b9cce0;border-radius:8px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#91a8c3}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⚛️ Quantum Quest Academy</div>
+<select id="language" aria-label="Choose language">
+<option value="en">English</option>
+<option value="te">తెలుగు</option>
+<option value="hi">हिन्दी</option>
+<option value="ta">தமிழ்</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="ml">മലയാളം</option>
+</select>
+</header>
+
+<main>
+<h1 id="title">Welcome to <span>Quantum Lab</span></h1>
+<p class="sub" id="subtitle">Discover the mysterious world of Qubits!</p>
+
+<div class="panel">
+<h2 id="whatTitle">1. What is a Qubit?</h2>
+<p class="explain" id="whatText">A classical computer uses bits. A bit has a value of either 0 or 1. A Qubit is a quantum information unit that can be prepared in a superposition of 0 and 1.</p>
+<div class="state" id="state">|0⟩</div>
+<p class="sub" id="stateText">Initial state: 0</p>
+</div>
+
+<div class="panel">
+<h2 id="superTitle">2. Create Superposition</h2>
+<p class="explain" id="superText">Move the slider to change the probability of measuring 1. The remaining probability belongs to 0.</p>
+
+<div class="probability">
+<label for="prob" id="probLabel">Probability of measuring 1</label>
+<input id="prob" type="range" min="0" max="100" value="50">
+<div class="values">
+<span id="p0">0: 50%</span>
+<span id="p1">1: 50%</span>
+</div>
+<div class="bar">
+<div class="zero" id="bar0"></div>
+<div class="one" id="bar1"></div>
+</div>
+<p class="note" id="formula">Illustrative state: √0.50 |0⟩ + √0.50 |1⟩</p>
+</div>
+</div>
+
+<div class="panel">
+<h2 id="measureTitle">3. Measure the Qubit</h2>
+<p class="explain" id="measureText">Measurement produces one result: 0 or 1. The outcome is random, with probabilities set by the slider.</p>
+<div style="text-align:center;margin-top:20px">
+<button id="measureBtn">Measure Qubit</button>
+<button class="secondary" id="resetBtn">Reset</button>
+</div>
+<div class="result" id="result">Waiting for measurement...</div>
+<p class="sub" id="resultExplain">Press Measure Qubit to perform an experiment.</p>
+</div>
+
+<div class="panel">
+<h2 id="learnTitle">4. What did you learn?</h2>
+<p class="explain" id="learnText">A Qubit can be prepared in a superposition. When measured, you get a definite result. Repeating the experiment many times helps reveal the probabilities.</p>
+<div class="note" id="important">Important: This is an educational mathematical demonstration, not a real quantum computer or a full quantum hardware simulation.</div>
+</div>
+</main>
+
+<footer>© 2026 Quantum Quest Academy | Explore. Discover. Understand.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const translations={
+en:{
+title:'Welcome to <span>Quantum Lab</span>',subtitle:'Discover the mysterious world of Qubits!',
+whatTitle:'1. What is a Qubit?',whatText:'A classical computer uses bits. A bit has a value of either 0 or 1. A Qubit is a quantum information unit that can be prepared in a superposition of 0 and 1.',stateText:'Initial state: 0',superTitle:'2. Create Superposition',superText:'Move the slider to change the probability of measuring 1. The remaining probability belongs to 0.',probLabel:'Probability of measuring 1',measureTitle:'3. Measure the Qubit',measureText:'Measurement produces one result: 0 or 1. The outcome is random, with probabilities set by the slider.',measureBtn:'Measure Qubit',resetBtn:'Reset',result:'Waiting for measurement...',resultExplain:'Press Measure Qubit to perform an experiment.',learnTitle:'4. What did you learn?',learnText:'A Qubit can be prepared in a superposition. When measured, you get a definite result. Repeating the experiment many times helps reveal the probabilities.',important:'Important: This is an educational mathematical demonstration, not a real quantum computer or a full quantum hardware simulation.'
+},
+te:{
+title:'<span>క్వాంటమ్ ల్యాబ్</span>కు స్వాగతం',subtitle:'Qubits అద్భుత ప్రపంచాన్ని తెలుసుకోండి!',
+whatTitle:'1. Qubit అంటే ఏమిటి?',whatText:'సాధారణ కంప్యూటర్ Bits ఉపయోగిస్తుంది. ఒక Bit విలువ 0 లేదా 1. Qubit అనేది Quantum Information Unit. దీనిని 0 మరియు 1 Superposition స్థితిలో సిద్ధం చేయవచ్చు.',stateText:'ప్రారంభ స్థితి: 0',superTitle:'2. Superposition సృష్టించండి',superText:'1 కొలవబడే Probability మార్చడానికి Sliderను కదపండి. మిగిలిన Probability 0కు చెందుతుంది.',probLabel:'1 వచ్చే Probability',measureTitle:'3. Qubitను కొలవండి',measureText:'Measurement చేసినప్పుడు 0 లేదా 1 అనే ఒక ఫలితం వస్తుంది. Slider నిర్ణయించిన Probability ప్రకారం ఫలితం వస్తుంది.',measureBtn:'Qubit కొలవండి',resetBtn:'మళ్లీ ప్రారంభించండి',result:'Measurement కోసం వేచి ఉంది...',resultExplain:'ప్రయోగం చేయడానికి Qubit కొలవండి బటన్ నొక్కండి.',learnTitle:'4. మీరు ఏమి నేర్చుకున్నారు?',learnText:'Qubitను Superposition స్థితిలో సిద్ధం చేయవచ్చు. Measurement చేసినప్పుడు ఒక నిర్దిష్ట ఫలితం వస్తుంది. ప్రయోగాన్ని చాలాసార్లు చేస్తే Probability అర్థమవుతుంది.',important:'ముఖ్య గమనిక: ఇది విద్యార్థుల కోసం రూపొందించిన గణిత ప్రదర్శన మాత్రమే. ఇది నిజమైన Quantum Computer కాదు.'
+},
+hi:{
+title:'<span>क्वांटम लैब</span> में आपका स्वागत है',subtitle:'Qubits की अद्भुत दुनिया जानें!',
+whatTitle:'1. Qubit क्या है?',whatText:'सामान्य कंप्यूटर Bits का उपयोग करता है। एक Bit का मान 0 या 1 होता है। Qubit एक Quantum Information Unit है जिसे Superposition में तैयार किया जा सकता है।',stateText:'प्रारंभिक स्थिति: 0',superTitle:'2. Superposition बनाएँ',superText:'1 की Probability बदलने के लिए Slider चलाएँ। शेष Probability 0 की है।',probLabel:'1 मिलने की Probability',measureTitle:'3. Qubit मापें',measureText:'Measurement के बाद 0 या 1 में से एक परिणाम मिलता है।',measureBtn:'Qubit मापें',resetBtn:'रीसेट करें',result:'Measurement की प्रतीक्षा...',resultExplain:'प्रयोग करने के लिए Measure बटन दबाएँ।',learnTitle:'4. आपने क्या सीखा?',learnText:'Qubit को Superposition में तैयार किया जा सकता है। Measurement पर एक निश्चित परिणाम मिलता है।',important:'महत्वपूर्ण: यह एक शैक्षिक गणितीय प्रदर्शन है, वास्तविक Quantum Computer नहीं।'
+},
+ta:{
+title:'<span>குவாண்டம் ஆய்வகம்</span> வரவேற்கிறது',subtitle:'Qubits உலகத்தை ஆராயுங்கள்!',
+whatTitle:'1. Qubit என்றால் என்ன?',whatText:'சாதாரண கணினி Bits பயன்படுத்துகிறது. ஒரு Bit மதிப்பு 0 அல்லது 1. Qubit என்பது Quantum Information Unit ஆகும்.',stateText:'தொடக்க நிலை: 0',superTitle:'2. Superposition உருவாக்குங்கள்',superText:'1 அளவிடப்படும் Probability மாற்ற Slider நகர்த்துங்கள். மீதமுள்ள Probability 0 ஆகும்.',probLabel:'1 கிடைக்கும் Probability',measureTitle:'3. Qubit அளவிடுங்கள்',measureText:'Measurement செய்தால் 0 அல்லது 1 என்ற ஒரு முடிவு கிடைக்கும்.',measureBtn:'Qubit அளவிடு',resetBtn:'மீட்டமை',result:'Measurement காத்திருக்கிறது...',resultExplain:'பரிசோதனை செய்ய Measure பொத்தானை அழுத்துங்கள்.',learnTitle:'4. நீங்கள் என்ன கற்றீர்கள்?',learnText:'Qubit ஐ Superposition நிலையில் தயார் செய்யலாம். Measurement போது ஒரு முடிவு கிடைக்கும்.',important:'முக்கியம்: இது ஒரு கல்வி கணித விளக்கம் மட்டுமே; உண்மையான Quantum Computer அல்ல.'
+},
+kn:{
+title:'<span>ಕ್ವಾಂಟಮ್ ಲ್ಯಾಬ್</span>ಗೆ ಸ್ವಾಗತ',subtitle:'Qubits ಜಗತ್ತನ್ನು ಅನ್ವೇಷಿಸಿ!',
+whatTitle:'1. Qubit ಎಂದರೇನು?',whatText:'ಸಾಮಾನ್ಯ ಕಂಪ್ಯೂಟರ್ Bits ಬಳಸುತ್ತದೆ. Bit ಮೌಲ್ಯ 0 ಅಥವಾ 1. Qubit ಒಂದು Quantum Information Unit ಆಗಿದೆ.',stateText:'ಆರಂಭಿಕ ಸ್ಥಿತಿ: 0',superTitle:'2. Superposition ರಚಿಸಿ',superText:'1 ಅಳೆಯುವ Probability ಬದಲಿಸಲು Slider ಚಲಿಸಿ. ಉಳಿದ Probability 0 ಆಗಿದೆ.',probLabel:'1 ಬರುವ Probability',measureTitle:'3. Qubit ಅಳೆಯಿರಿ',measureText:'Measurement ಮಾಡಿದಾಗ 0 ಅಥವಾ 1 ಎಂಬ ಒಂದು ಫಲಿತಾಂಶ ಬರುತ್ತದೆ.',measureBtn:'Qubit ಅಳೆಯಿರಿ',resetBtn:'ಮರುಹೊಂದಿಸಿ',result:'Measurement ಗಾಗಿ ಕಾಯುತ್ತಿದೆ...',resultExplain:'ಪ್ರಯೋಗ ಮಾಡಲು Measure ಒತ್ತಿರಿ.',learnTitle:'4. ನೀವು ಏನು ಕಲಿತಿರಿ?',learnText:'Qubit ಅನ್ನು Superposition ಸ್ಥಿತಿಯಲ್ಲಿ ಸಿದ್ಧಪಡಿಸಬಹುದು. Measurement ಮಾಡಿದಾಗ ಒಂದು ನಿರ್ದಿಷ್ಟ ಫಲಿತಾಂಶ ಬರುತ್ತದೆ.',important:'ಮುಖ್ಯ: ಇದು ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾಡಿದ ಗಣಿತದ ಪ್ರದರ್ಶನ ಮಾತ್ರ; ನಿಜವಾದ Quantum Computer ಅಲ್ಲ.'
+},
+ml:{
+title:'<span>ക്വാണ്ടം ലാബിലേക്ക്</span> സ്വാഗതം',subtitle:'Qubits ലോകം അന്വേഷിക്കൂ!',
+whatTitle:'1. Qubit എന്താണ്?',whatText:'സാധാരണ കമ്പ്യൂട്ടർ Bits ഉപയോഗിക്കുന്നു. ഒരു Bit ന്റെ മൂല്യം 0 അല്ലെങ്കിൽ 1 ആണ്. Qubit ഒരു Quantum Information Unit ആണ്.',stateText:'ആരംഭാവസ്ഥ: 0',superTitle:'2. Superposition സൃഷ്ടിക്കൂ',superText:'1 അളക്കാനുള്ള Probability മാറ്റാൻ Slider നീക്കൂ. ശേഷിക്കുന്ന Probability 0 ആണ്.',probLabel:'1 ലഭിക്കാനുള്ള Probability',measureTitle:'3. Qubit അളക്കൂ',measureText:'Measurement ചെയ്താൽ 0 അല്ലെങ്കിൽ 1 എന്നൊരു ഫലം ലഭിക്കും.',measureBtn:'Qubit അളക്കൂ',resetBtn:'പുനഃസജ്ജമാക്കുക',result:'Measurement കാത്തിരിക്കുന്നു...',resultExplain:'പരീക്ഷണം നടത്താൻ Measure അമർത്തൂ.',learnTitle:'4. നിങ്ങൾ എന്താണ് പഠിച്ചത്?',learnText:'Qubit നെ Superposition അവസ്ഥയിൽ തയ്യാറാക്കാം. Measurement ചെയ്യുമ്പോൾ ഒരു വ്യക്തമായ ഫലം ലഭിക്കും.',important:'പ്രധാന കുറിപ്പ്: ഇത് വിദ്യാഭ്യാസത്തിനുള്ള ഗണിത മാതൃക മാത്രമാണ്; യഥാർത്ഥ Quantum Computer അല്ല.'
+}
+};
+
+let lang='en', measured=false;
+
+function updateText(){
+const t=translations[lang];
+['title','subtitle','whatTitle','whatText','stateText','superTitle','superText','probLabel','measureTitle','measureText','measureBtn','resetBtn','result','resultExplain','learnTitle','learnText','important'].forEach(id=>{
+$(id).innerHTML=t[id];
+});
+}
+
+function updateProbability(){
+const p=Number($('prob').value);
+const q=100-p;
+$('p0').textContent='0: '+q+'%';
+$('p1').textContent='1: '+p+'%';
+$('bar0').style.width=q+'%';
+$('bar1').style.width=p+'%';
+$('formula').textContent='Illustrative state: √'+(q/100).toFixed(2)+' |0⟩ + √'+(p/100).toFixed(2)+' |1⟩';
+}
+
+$('prob').addEventListener('input',()=>{
+measured=false;
+$('state').textContent='√'+(1-Number($('prob').value)/100).toFixed(2)+' |0⟩ + √'+(Number($('prob').value)/100).toFixed(2)+' |1⟩';
+$('result').textContent=translations[lang].result;
+updateProbability();
+});
+
+$('measureBtn').addEventListener('click',()=>{
+const p=Number($('prob').value);
+const outcome=Math.random()*100<p?1:0;
+$('state').textContent='|'+outcome+'⟩';
+$('result').textContent='Result: '+outcome;
+$('resultExplain').textContent='Probability of this outcome: '+(outcome===1?p:100-p)+'%';
+measured=true;
+});
+
+$('resetBtn').addEventListener('click',()=>{
+$('prob').value=50;
+$('state').textContent='|0⟩';
+$('result').textContent=translations[lang].result;
+$('resultExplain').textContent=translations[lang].resultExplain;
+updateProbability();
+});
+
+$('language').addEventListener('change',e=>{
+lang=e.target.value;
+document.documentElement.lang=lang;
+updateText();
+$('result').textContent=translations[lang].result;
+$('resultExplain').textContent=translations[lang].resultExplain;
+});
+
+updateProbability();
+updateText();
+</script>
+</body>
+</html>
