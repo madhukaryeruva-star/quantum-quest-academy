@@ -116,6 +116,29 @@ Bit విలువ 0 లేదా 1 అయి ఉంటుంది.
     ON లో ఉంటే 1 అని ఊహించుకోండి.
   </p>
 </section>
+<section class="card">
+  <h2>🧪 Interactive Bit Lab</h2>
+  <p>క్రింది Switch నొక్కి Bit విలువను మార్చండి.</p>
+
+  <div class="example">
+    <h2 id="bitValue">Bit = 0</h2>
+    <p id="bitStatus">Switch OFF</p>
+    <button onclick="toggleBit()">
+      Switch మార్చండి
+    </button>
+  </div>
+</section>
+
+<script>
+  let bit = 0;
+
+  function toggleBit() {
+    bit = bit === 0 ? 1 : 0;
+    document.getElementById("bitValue").innerText = "Bit = " + bit;
+    document.getElementById("bitStatus").innerText =
+      bit === 0 ? "Switch OFF" : "Switch ON";
+  }
+</script>
 </main>
 </body>
 </html>
