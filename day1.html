@@ -1041,6 +1041,80 @@ function qqeReset() {
 }
 </script>
 
+
+<!-- LESSON 12: QUANTUM GATES -->
+<section class="card" id="lesson12" style="margin-top:30px;padding:25px;">
+
+<h2>⚛️ Lesson 12: Quantum Gates</h2>
+
+<h3>1. What are Quantum Gates?</h3>
+<p>
+Quantum Gates are operations used to change the state
+of Qubits in a Quantum Computer.
+</p>
+
+<h3>2. Important Quantum Gates</h3>
+
+<div style="background:#10233e;padding:15px;border-radius:12px;margin:12px 0;">
+<h3 style="color:#55d9ff;">X Gate – Bit Flip</h3>
+<p>X|0⟩ = |1⟩</p>
+<p>X|1⟩ = |0⟩</p>
+<p>0ను 1గా, 1ను 0గా మారుస్తుంది.</p>
+</div>
+
+<div style="background:#10233e;padding:15px;border-radius:12px;margin:12px 0;">
+<h3 style="color:#55d9ff;">Y Gate</h3>
+<p>Y|0⟩ = i|1⟩</p>
+<p>Y|1⟩ = -i|0⟩</p>
+<p>Bit మరియు Phase రెండింటినీ మారుస్తుంది.</p>
+</div>
+
+<div style="background:#10233e;padding:15px;border-radius:12px;margin:12px 0;">
+<h3 style="color:#55d9ff;">Z Gate – Phase Flip</h3>
+<p>Z|0⟩ = |0⟩</p>
+<p>Z|1⟩ = -|1⟩</p>
+<p>|1⟩ స్థితికి Minus Phase ఇస్తుంది.</p>
+</div>
+
+<div style="background:#10233e;padding:15px;border-radius:12px;margin:12px 0;">
+<h3 style="color:#55d9ff;">Hadamard Gate</h3>
+<p>H|0⟩ = (|0⟩ + |1⟩)/√2</p>
+<p>Superposition సృష్టిస్తుంది.</p>
+</div>
+
+<div style="background:#10233e;padding:15px;border-radius:12px;margin:12px 0;">
+<h3 style="color:#55d9ff;">CNOT Gate</h3>
+<p>
+Control Qubit 1 అయితే Target Qubitను Flip చేస్తుంది.
+Control Qubit 0 అయితే Target మారదు.
+</p>
+</div>
+
+<h3>3. Bell State Experiment</h3>
+
+<p>ప్రారంభ స్థితి: |00⟩</p>
+<p>Hadamard తర్వాత: (|00⟩ + |10⟩)/√2</p>
+<p>CNOT తర్వాత: (|00⟩ + |11⟩)/√2</p>
+
+<p>
+ఈ చివరి స్థితి ఒక Bell Entangled State.
+</p>
+
+<h3>4. Key Learning</h3>
+<ul>
+<li>X Gate – Bit Flip</li>
+<li>Y Gate – Bit and Phase Change</li>
+<li>Z Gate – Phase Flip</li>
+<li>Hadamard Gate – Superposition</li>
+<li>CNOT Gate – Controlled Operation</li>
+</ul>
+
+<p style="color:#55d9ff;">
+Quantum Gates are the building blocks of Quantum Circuits.
+</p>
+
+</section>
+
 </main>
 </body>
 </html>
