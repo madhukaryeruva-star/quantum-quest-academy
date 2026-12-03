@@ -1639,6 +1639,55 @@ used by every Quantum Computer.
   </ul>
 </section>
 
+
+<section class="lesson-card" id="lesson21">
+  <h2>Lesson 21: Quantum Cryptography</h2>
+
+  <p>
+    Quantum cryptography uses principles of quantum physics
+    to support secure communication.
+  </p>
+
+  <h3>Quantum Key Distribution</h3>
+  <p>
+    QKD allows two parties to establish a shared secret key
+    while checking for evidence of certain interception attacks.
+  </p>
+
+  <h3>BB84 Protocol</h3>
+  <ol>
+    <li>Alice prepares quantum states and sends them to Bob.</li>
+    <li>Bob measures using randomly selected bases.</li>
+    <li>They compare basis choices over a public channel.</li>
+    <li>They discard results measured with incompatible bases.</li>
+    <li>They estimate errors using sample bits.</li>
+    <li>If security checks pass, they perform error correction and privacy amplification.</li>
+    <li>They obtain a shared secret key.</li>
+  </ol>
+
+  <h3>Quantum Measurement</h3>
+  <p>
+    Intercepting and measuring quantum states can disturb them.
+    QKD protocols use statistical checks to detect certain
+    interception attempts.
+  </p>
+
+  <h3>Important Limitations</h3>
+  <ul>
+    <li>QKD requires specialized quantum communication equipment.</li>
+    <li>Real devices can have implementation vulnerabilities.</li>
+    <li>QKD distributes keys; it does not itself encrypt every message.</li>
+    <li>Security depends on protocol assumptions and implementation.</li>
+  </ul>
+
+  <h3>Post-Quantum Cryptography</h3>
+  <p>
+    Post-quantum cryptography develops classical algorithms
+    designed to resist attacks from future quantum computers.
+    It is different from quantum key distribution.
+  </p>
+</section>
+
 </main>
 </body>
 </html>
