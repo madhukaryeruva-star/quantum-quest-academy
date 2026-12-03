@@ -1744,6 +1744,58 @@ used by every Quantum Computer.
   </p>
 </section>
 
+
+<section class="lesson-card" id="lesson23">
+  <h2>Lesson 23: Grover's Algorithm</h2>
+
+  <p>
+    Grover's Algorithm is a quantum algorithm that provides
+    a quadratic speedup for unstructured search.
+  </p>
+
+  <h3>Classical Search</h3>
+  <p>
+    Searching an unstructured set of N items may require
+    O(N) queries in the worst case.
+  </p>
+
+  <h3>Quantum Search</h3>
+  <p>
+    Grover's Algorithm can find a marked item using
+    O(sqrt(N)) oracle queries in the ideal query model.
+  </p>
+
+  <h3>Main Components</h3>
+  <ul>
+    <li>Quantum superposition</li>
+    <li>Oracle marking the target</li>
+    <li>Amplitude amplification</li>
+    <li>Measurement</li>
+  </ul>
+
+  <h3>Amplitude Amplification</h3>
+  <p>
+    Grover iterations increase the probability of measuring
+    a marked state. Too many iterations can reduce that
+    probability again.
+  </p>
+
+  <h3>Applications</h3>
+  <ul>
+    <li>Unstructured search</li>
+    <li>Constraint-solving subroutines</li>
+    <li>Some optimization approaches</li>
+    <li>Cryptographic search analysis</li>
+  </ul>
+
+  <h3>Important Limitation</h3>
+  <p>
+    Grover's Algorithm offers quadratic speedup, not an
+    exponential speedup, and does not accelerate every
+    computational problem.
+  </p>
+</section>
+
 </main>
 </body>
 </html>
