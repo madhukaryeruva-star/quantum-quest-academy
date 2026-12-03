@@ -1688,6 +1688,62 @@ used by every Quantum Computer.
   </p>
 </section>
 
+
+<section class="lesson-card" id="lesson22">
+  <h2>Lesson 22: Shor's Algorithm</h2>
+
+  <p>
+    Shor's Algorithm is a quantum algorithm for integer
+    factorization that runs in polynomial time under the
+    standard theoretical quantum-computing model.
+  </p>
+
+  <h3>Factorization</h3>
+  <p>
+    Factorization expresses an integer as a product of
+    smaller factors. For example, 15 = 3 × 5.
+  </p>
+
+  <h3>Connection to RSA</h3>
+  <p>
+    RSA security is related to the difficulty of factoring
+    large integers on classical computers. A sufficiently
+    capable fault-tolerant quantum computer running Shor's
+    Algorithm could threaten RSA.
+  </p>
+
+  <h3>Period Finding</h3>
+  <p>
+    Shor's Algorithm reduces factoring to a period-finding
+    problem involving modular arithmetic.
+  </p>
+
+  <h3>Algorithm Outline</h3>
+  <ol>
+    <li>Choose an integer N to factor.</li>
+    <li>Select a suitable integer a.</li>
+    <li>Construct modular arithmetic computations.</li>
+    <li>Use quantum period finding.</li>
+    <li>Apply the Quantum Fourier Transform.</li>
+    <li>Use classical post-processing to estimate the period.</li>
+    <li>Derive nontrivial factors when suitable conditions hold.</li>
+  </ol>
+
+  <h3>Example</h3>
+  <p>
+    For N = 15 and a = 2, the modular sequence has period 4.
+    The gcd calculations can reveal factors 3 and 5.
+  </p>
+
+  <h3>Practical Limitations</h3>
+  <p>
+    Breaking real-world RSA keys requires large, reliable,
+    fault-tolerant quantum computers and substantial quantum
+    error correction. Current quantum computers are not
+    generally capable of breaking production-scale RSA keys.
+  </p>
+</section>
+
 </main>
 </body>
 </html>
