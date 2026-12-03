@@ -676,6 +676,176 @@ function resetMeasureLab() {
 updateMeasureLab();
 </script>
 
+
+<!-- LESSON 10: QUANTUM PROBABILITY -->
+<section class="card" id="lesson10" style="margin-top:30px; padding:25px;">
+
+  <h2>🔟 Lesson 10: Quantum Probability</h2>
+
+  <h3>1. Quantum Probability అంటే ఏమిటి?</h3>
+
+  <p>
+    Quantum Computerలో Qubitను Measure చేసినప్పుడు
+    మనకు 0 లేదా 1 అనే ఫలితాలు వస్తాయి.
+    ఏ ఫలితం వచ్చే అవకాశం ఎంత ఉందో చెప్పేదే
+    <b>Quantum Probability</b>.
+  </p>
+
+  <h3>2. Born Rule</h3>
+
+  <p>Quantum Probability లెక్కించడానికి Born Rule ఉపయోగిస్తాము.</p>
+
+  <div style="background:#10233e;padding:18px;border-radius:12px;text-align:center;">
+    <h2 style="color:#55d9ff;">P(0) = |α|²</h2>
+    <h2 style="color:#55d9ff;">P(1) = |β|²</h2>
+    <p>మొత్తం Probability ఎప్పుడూ 100% ఉండాలి.</p>
+  </div>
+
+  <h3>3. ఒక సులభమైన ఉదాహరణ</h3>
+
+  <p>
+    ఒక Qubitలో 0 వచ్చే అవకాశం 25%,
+    1 వచ్చే అవకాశం 75% అనుకుందాం.
+  </p>
+
+  <p>
+    100 సార్లు Measure చేస్తే సుమారుగా:
+  </p>
+
+  <ul>
+    <li>0 దాదాపు 25 సార్లు రావచ్చు.</li>
+    <li>1 దాదాపు 75 సార్లు రావచ్చు.</li>
+  </ul>
+
+  <h3>4. Interactive Quantum Probability Lab</h3>
+
+  <p>
+    ఇప్పుడు మీరే Probability మార్చి,
+    Qubitను చాలాసార్లు Measure చేసి చూడండి.
+  </p>
+
+  <div style="background:#0b1930;padding:20px;border-radius:15px;color:white;">
+
+    <h3 style="color:#55d9ff;">Probability Settings</h3>
+
+    <label>Probability of 1: <b id="qqpValue">75%</b></label>
+
+    <input
+      type="range"
+      id="qqpSlider"
+      min="0"
+      max="100"
+      value="75"
+      style="width:100%;margin:15px 0;"
+      oninput="qqpUpdate()"
+    >
+
+    <div style="display:flex;justify-content:space-between;">
+      <span>0: <b id="qqpZero">25%</b></span>
+      <span>1: <b id="qqpOne">75%</b></span>
+    </div>
+
+    <hr style="border-color:#345;">
+
+    <h3 style="color:#55d9ff;">Run Measurements</h3>
+
+    <button onclick="qqpRun(10)">10 Measurements</button>
+    <button onclick="qqpRun(100)">100 Measurements</button>
+    <button onclick="qqpRun(1000)">1000 Measurements</button>
+
+    <div style="margin-top:20px;">
+      <p>Result: <b id="qqpTotal">0</b> Measurements</p>
+
+      <p>Number of 0 results: <b id="qqpCount0">0</b></p>
+      <div style="background:#263b55;height:18px;border-radius:10px;overflow:hidden;">
+        <div id="qqpBar0" style="height:18px;width:0%;background:#32c5ff;"></div>
+      </div>
+
+      <p style="margin-top:15px;">Number of 1 results: <b id="qqpCount1">0</b></p>
+      <div style="background:#263b55;height:18px;border-radius:10px;overflow:hidden;">
+        <div id="qqpBar1" style="height:18px;width:0%;background:#a78bfa;"></div>
+      </div>
+
+      <p id="qqpMessage" style="color:#55d9ff;margin-top:20px;">
+        Measurements ప్రారంభించండి!
+      </p>
+    </div>
+
+    <button onclick="qqpReset()">Reset</button>
+
+  </div>
+
+  <h3>5. మనం ఏమి నేర్చుకున్నాం?</h3>
+
+  <ul>
+    <li>Probability అంటే ఒక ఫలితం వచ్చే అవకాశం.</li>
+    <li>Quantum Measurementలో 0 లేదా 1 వస్తాయి.</li>
+    <li>Born Rule ద్వారా Probability లెక్కిస్తాం.</li>
+    <li>ఎక్కువసార్లు Measure చేస్తే ఫలితాలు అంచనా Probabilityకి దగ్గరవుతాయి.</li>
+  </ul>
+
+  <p style="color:#55d9ff;">
+    🎯 Remember: Probability అనేది హామీ కాదు.
+    అది ఒక ఫలితం వచ్చే అవకాశాన్ని తెలియజేస్తుంది.
+  </p>
+
+</section>
+
+<script>
+function qqpUpdate() {
+  const p1 = Number(document.getElementById("qqpSlider").value);
+  const p0 = 100 - p1;
+
+  document.getElementById("qqpValue").textContent = p1 + "%";
+  document.getElementById("qqpZero").textContent = p0 + "%";
+  document.getElementById("qqpOne").textContent = p1 + "%";
+}
+
+function qqpRun(shots) {
+  const p1 = Number(document.getElementById("qqpSlider").value) / 100;
+
+  let count0 = 0;
+  let count1 = 0;
+
+  for (let i = 0; i < shots; i++) {
+    if (Math.random() < p1) {
+      count1++;
+    } else {
+      count0++;
+    }
+  }
+
+  document.getElementById("qqpTotal").textContent = shots;
+  document.getElementById("qqpCount0").textContent = count0;
+  document.getElementById("qqpCount1").textContent = count1;
+
+  document.getElementById("qqpBar0").style.width =
+    (count0 / shots * 100) + "%";
+
+  document.getElementById("qqpBar1").style.width =
+    (count1 / shots * 100) + "%";
+
+  document.getElementById("qqpMessage").textContent =
+    "Expected 0: " + (100 * (1 - p1)).toFixed(1) +
+    "% | Expected 1: " + (100 * p1).toFixed(1) + "%";
+}
+
+function qqpReset() {
+  document.getElementById("qqpSlider").value = 75;
+  qqpUpdate();
+
+  document.getElementById("qqpTotal").textContent = 0;
+  document.getElementById("qqpCount0").textContent = 0;
+  document.getElementById("qqpCount1").textContent = 0;
+  document.getElementById("qqpBar0").style.width = "0%";
+  document.getElementById("qqpBar1").style.width = "0%";
+  document.getElementById("qqpMessage").textContent =
+    "Measurements ప్రారంభించండి!";
+}
+
+qqpUpdate();
+</script>
+
 </main>
 </body>
 </html>
