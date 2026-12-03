@@ -34,6 +34,7 @@ h1 { color: #40d9ff; }
 #scene {
   width: 100%;
   height: 480px;
+  position: relative;
   border-radius: 18px;
   overflow: hidden;
   background: radial-gradient(#12385d, #030a16);
@@ -162,7 +163,7 @@ const camera = new THREE.PerspectiveCamera(
   100
 );
 
-camera.position.set(3, 2.5, 4);
+camera.position.set(0, 0, 4);
 camera.lookAt(0, 0, 0);
   
 const renderer = new THREE.WebGLRenderer({
