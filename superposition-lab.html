@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Quest - 3D Qubit Lab</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 22px 12px;
+  background: #0b1e38;
+  border-bottom: 1px solid #164b70;
+}
+
+h1 { color: #40d9ff; }
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+#scene {
+  width: 100%;
+  height: 480px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(#12385d, #030a16);
+}
+
+.controls {
+  background: #10243d;
+  padding: 22px;
+  margin-top: 20px;
+  border-radius: 16px;
+}
+
+input[type="range"] {
+  width: 90%;
+  accent-color: #28d9ff;
+}
+
+button {
+  background: #087eb5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  margin: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { background: #10a9e7; }
+
+.result {
+  color: #40e5ff;
+  font-size: 23px;
+  margin-top: 18px;
+}
+
+.info {
+  line-height: 1.8;
+  color: #d3e8ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚛️ Quantum Quest Academy</h1>
+  <h2>3D Quantum Superposition Lab</h2>
+</header>
+
+<div class="container">
+
+  <h2>Explore the Qubit Universe</h2>
+
+  <p class="info">
+    Rotate the Bloch Sphere and explore different
+    Quantum States.
+  </p>
+
+  <div id="scene"></div>
+
+  <div class="controls">
+
+    <h2>Qubit Probability Control</h2>
+
+    <p>
+      Probability of measuring 1:
+      <strong id="p1">50%</strong>
+    </p>
+
+    <input id="probability" type="range"
+      min="0" max="100" value="50">
+
+    <p>
+      Probability of measuring 0:
+      <strong id="p0">50%</strong>
+    </p>
+
+    <button onclick="setState(0)">State |0⟩</button>
+    <button onclick="setState(100)">State |1⟩</button>
+    <button onclick="setState(50)">50% Superposition</button>
+
+    <br>
+
+    <button onclick="measure()">Measure Qubit</button>
+    <button onclick="resetLab()">Reset Lab</button>
+
+    <div class="result" id="result">
+      Superposition Ready
+    </div>
+  </div>
+
+  <div class="controls info">
+    <h2>What are you seeing?</h2>
+
+    <p>
+      The Bloch Sphere is a mathematical
+      representation of a single Qubit's Pure State.
+    </p>
+
+    <p>
+      The arrow represents the Qubit's State Vector.
+      The north pole represents |0⟩ and the south
+      pole represents |1⟩.
+    </p>
+
+    <p>
+      Measurement probabilities are determined by
+      the position of the State Vector relative
+      to the measurement axis.
+    </p>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+const container = document.getElementById("scene");
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  45,
+  container.clientWidth / container.clientHeight,
+  0.1,
+  100
+);
+
+camera.position.set(3, 2.5, 4);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true
+});
+
+renderer.setSize(
+  container.clientWidth,
+  container.clientHeight
+);
+
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio, 2)
+);
+
+container.appendChild(renderer.domElement);
+
+const group = new THREE.Group();
+scene.add(group);
+
+// Bloch Sphere
+const sphere = new THREE.Mesh(
+  new THREE.SphereGeometry(1, 48, 48),
+  new THREE.MeshPhongMaterial({
+    color: 0x087eb5,
+    transparent: true,
+    opacity: 0.22,
+    shininess: 100,
+    side: THREE.DoubleSide
+  })
+);
+
+group.add(sphere);
+
+// Sphere Wireframe
+const wire = new THREE.Mesh(
+  new THREE.SphereGeometry(1.01, 24, 24),
+  new THREE.MeshBasicMaterial({
+    color: 0x36dfff,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.35
+  })
+);
+
+group.add(wire);
+
+// Axis
+function makeLine(a, b, color) {
+  const geometry = new THREE.BufferGeometry()
+    .setFromPoints([
+      new THREE.Vector3(...a),
+      new THREE.Vector3(...b)
+    ]);
+
+  const line = new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({ color })
+  );
+
+  group.add(line);
+}
+
+makeLine([-1.5,0,0], [1.5,0,0], 0xffffff);
+makeLine([0,-1.5,0], [0,1.5,0], 0xffffff);
+makeLine([0,0,-1.5], [0,0,1.5], 0xffffff);
+
+// Qubit State Vector
+const arrow = new THREE.ArrowHelper(
+  new THREE.Vector3(0,1,0),
+  new THREE.Vector3(0,0,0),
+  1.4,
+  0xffd84d,
+  0.22,
+  0.12
+);
+
+group.add(arrow);
+
+// Lights
+scene.add(new THREE.AmbientLight(0xffffff, 1));
+
+const light = new THREE.PointLight(0x40dfff, 2);
+light.position.set(3,3,4);
+scene.add(light);
+
+// State Control
+const slider = document.getElementById("probability");
+
+let dragging = false;
+let lastX = 0;
+let lastY = 0;
+
+function updateState() {
+  const p1 = Number(slider.value);
+  const p0 = 100 - p1;
+
+  document.getElementById("p1").innerText = p1 + "%";
+  document.getElementById("p0").innerText = p0 + "%";
+
+  const theta = 2 * Math.acos(Math.sqrt(p0 / 100));
+
+  const x = Math.sin(theta);
+  const y = Math.cos(theta);
+
+  arrow.setDirection(
+    new THREE.Vector3(x, y, 0).normalize()
+  );
+
+  document.getElementById("result").innerText =
+    "Qubit State Updated";
+}
+
+slider.addEventListener("input", updateState);
+
+function setState(value) {
+  slider.value = value;
+  updateState();
+}
+
+function measure() {
+  const p1 = Number(slider.value);
+  const outcome = Math.random() * 100 < p1 ? 1 : 0;
+
+  setState(outcome * 100);
+
+  document.getElementById("result").innerText =
+    "Measurement Result: " + outcome;
+}
+
+function resetLab() {
+  slider.value = 50;
+  updateState();
+
+  document.getElementById("result").innerText =
+    "Superposition Ready";
+}
+
+// Mouse Rotation
+renderer.domElement.addEventListener("pointerdown", function(e) {
+  dragging = true;
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+
+window.addEventListener("pointerup", function() {
+  dragging = false;
+});
+
+window.addEventListener("pointermove", function(e) {
+  if (!dragging) return;
+
+  group.rotation.y += (e.clientX - lastX) * 0.01;
+  group.rotation.x += (e.clientY - lastY) * 0.01;
+
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  if (!dragging) {
+    group.rotation.y += 0.002;
+  }
+
+  renderer.render(scene, camera);
+}
+
+animate();
+updateState();
+
+window.addEventListener("resize", function() {
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(w, h);
+});
+</script>
+
+</body>
+</html>
