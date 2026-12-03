@@ -532,6 +532,150 @@ updateSuperposition();
 
 </section>
 
+
+<section class="card">
+  <h2>🔬 9. Quantum Measurement</h2>
+
+  <h3>Measurement అంటే ఏమిటి?</h3>
+
+  <p>
+    Quantum Computerలో Qubitను పరిశీలించి
+    దాని ఫలితాన్ని తెలుసుకునే ప్రక్రియను
+    Quantum Measurement అంటారు.
+  </p>
+
+  <h3>1. Measurementకు ముందు</h3>
+
+  <div class="example">
+    <strong>|ψ⟩ = α|0⟩ + β|1⟩</strong>
+    <p>
+      Qubit ఒక Superposition Stateలో ఉండవచ్చు.
+    </p>
+  </div>
+
+  <h3>2. Measurement సమయంలో</h3>
+
+  <p>
+    Qubitను Computational Basisలో Measure చేస్తే
+    0 లేదా 1 అనే ఫలితాల్లో ఒకటి వస్తుంది.
+  </p>
+
+  <div class="example">
+    <strong>Probability of 0 = |α|²</strong>
+    <br><br>
+    <strong>Probability of 1 = |β|²</strong>
+  </div>
+
+  <h3>3. Measurement తర్వాత</h3>
+
+  <p>
+    ఆదర్శవంతమైన Measurementలో ఫలితం 0 వస్తే
+    Qubit |0⟩ స్థితిలో ఉంటుంది.
+    ఫలితం 1 వస్తే |1⟩ స్థితిలో ఉంటుంది.
+  </p>
+
+  <div class="example">
+    <strong>Example:</strong>
+    <br>
+    50% Probability of 0
+    <br>
+    50% Probability of 1
+  </div>
+
+  <h3>4. Repeated Measurements</h3>
+
+  <p>
+    ఒకే Quantum Stateను అనేకసార్లు
+    సిద్ధం చేసి Measure చేస్తే ఫలితాల సంఖ్య
+    Probabilityలకు దగ్గరగా ఉండవచ్చు.
+  </p>
+
+  <h3>5. ముఖ్యమైన విషయం</h3>
+
+  <p>
+    Measurement అనేది Quantum Computingలో
+    అత్యంత ముఖ్యమైన ప్రక్రియ. ఇది Quantum
+    సమాచారాన్ని Classical ఫలితాలుగా అందిస్తుంది.
+  </p>
+</section>
+
+<section class="card">
+  <h2>🧪 Quantum Measurement Lab</h2>
+
+  <p>
+    క్రింది Slider ద్వారా 1 వచ్చే Probability
+    మార్చి Measurement చేయండి.
+  </p>
+
+  <label>
+    Probability of 1:
+    <strong id="measureP1">50%</strong>
+  </label>
+
+  <input
+    type="range"
+    id="measureSlider"
+    min="0"
+    max="100"
+    value="50"
+    oninput="updateMeasureLab()"
+  >
+
+  <p>
+    Probability of 0:
+    <strong id="measureP0">50%</strong>
+  </p>
+
+  <div class="example">
+    <button onclick="runMeasurement()">
+      Measure Qubit
+    </button>
+
+    <button onclick="resetMeasureLab()">
+      Reset
+    </button>
+
+    <h2 id="measureResult">
+      Ready to Measure
+    </h2>
+  </div>
+</section>
+
+<script>
+function updateMeasureLab() {
+  const p1 = Number(
+    document.getElementById("measureSlider").value
+  );
+
+  document.getElementById("measureP1").innerText =
+    p1 + "%";
+
+  document.getElementById("measureP0").innerText =
+    (100 - p1) + "%";
+}
+
+function runMeasurement() {
+  const p1 = Number(
+    document.getElementById("measureSlider").value
+  );
+
+  const result = Math.random() * 100 < p1 ? 1 : 0;
+
+  document.getElementById("measureResult").innerText =
+    "Measurement Result: " + result;
+}
+
+function resetMeasureLab() {
+  document.getElementById("measureSlider").value = 50;
+  updateMeasureLab();
+
+  document.getElementById("measureResult").innerText =
+    "Ready to Measure";
+}
+
+updateMeasureLab();
+</script>
+
 </main>
 </body>
 </html>
