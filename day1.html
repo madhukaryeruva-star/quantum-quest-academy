@@ -1115,6 +1115,86 @@ Quantum Gates are the building blocks of Quantum Circuits.
 
 </section>
 
+
+<!-- LESSON 13: QUANTUM CIRCUITS -->
+
+<section class="card" id="lesson13" style="margin-top:30px;padding:25px;">
+
+<h2>⚛️ Lesson 13: Quantum Circuits</h2>
+
+<h3>1. What is a Quantum Circuit?</h3>
+
+<p>
+A Quantum Circuit is a sequence of Quantum Gates
+applied to Qubits to perform a computation.
+</p>
+
+<h3>2. Components of a Quantum Circuit</h3>
+
+<ul>
+<li>Qubit – Stores Quantum Information.</li>
+<li>Wire – Represents the path of a Qubit.</li>
+<li>Gate – Performs a Quantum Operation.</li>
+<li>Measurement – Reads the final result.</li>
+</ul>
+
+<h3>3. Single Qubit Circuit</h3>
+
+<div style="background:#10233e;padding:18px;border-radius:12px;text-align:center;">
+<p style="color:#55d9ff;font-size:20px;">
+|0⟩ ─── H ─── M
+</p>
+<p>Hadamard Gate creates Superposition.</p>
+<p>Measurement probabilities: 50% for 0 and 50% for 1.</p>
+</div>
+
+<h3>4. Two Qubit Circuit</h3>
+
+<div style="background:#10233e;padding:18px;border-radius:12px;text-align:center;">
+<p style="color:#55d9ff;font-size:20px;">
+|0⟩ ─── H ─── ● ─── M
+</p>
+<p style="color:#55d9ff;font-size:20px;">
+|0⟩ ───────── ⊕ ─── M
+</p>
+<p>H = Hadamard Gate</p>
+<p>● and ⊕ = CNOT Gate</p>
+</div>
+
+<h3>5. Bell State Experiment</h3>
+
+<p>Initial State:</p>
+<p>|00⟩</p>
+
+<p>After Hadamard:</p>
+<p>(|00⟩ + |10⟩) / √2</p>
+
+<p>After CNOT:</p>
+<p>(|00⟩ + |11⟩) / √2</p>
+
+<h3>6. Measurement Results</h3>
+
+<ul>
+<li>00 = 50% probability</li>
+<li>11 = 50% probability</li>
+<li>01 = 0% probability</li>
+<li>10 = 0% probability</li>
+</ul>
+
+<h3>7. Key Learning</h3>
+
+<p>
+Quantum Circuits combine Qubits, Quantum Gates,
+and Measurements to perform Quantum Computations.
+</p>
+
+<p style="color:#55d9ff;">
+A Quantum Circuit is like a recipe:
+each Gate performs one step of the computation.
+</p>
+
+</section>
+
 </main>
 </body>
 </html>
