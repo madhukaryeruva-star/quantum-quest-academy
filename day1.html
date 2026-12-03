@@ -846,6 +846,201 @@ function qqpReset() {
 qqpUpdate();
 </script>
 
+
+<!-- LESSON 11: QUANTUM ENTANGLEMENT -->
+
+<section class="card" id="lesson11" style="margin-top:30px;padding:25px;">
+
+  <h2>🔗 Lesson 11: Quantum Entanglement</h2>
+
+  <h3>1. What is Quantum Entanglement?</h3>
+
+  <p>
+    Quantum Entanglement అనేది రెండు లేదా అంతకంటే ఎక్కువ
+    Quantum Particles మధ్య ఏర్పడే ప్రత్యేకమైన Quantum సంబంధం.
+  </p>
+
+  <p>
+    ఈ Particlesను విడివిడిగా వివరించలేని విధంగా
+    ఒక ఉమ్మడి Quantum Stateలో ఉంచవచ్చు.
+  </p>
+
+  <h3>2. Alice and Bob Experiment</h3>
+
+  <p>
+    Alice మరియు Bob దగ్గర ఒక్కొక్క Qubit ఉందని ఊహించుకోండి.
+    ఈ రెండు Qubits ఒక ప్రత్యేకమైన Entangled Stateలో ఉన్నాయి.
+  </p>
+
+  <div style="background:#10233e;padding:20px;border-radius:12px;text-align:center;">
+
+    <div style="display:flex;justify-content:space-around;align-items:center;gap:10px;flex-wrap:wrap;">
+
+      <div>
+        <div style="font-size:45px;">👩‍🔬</div>
+        <h3 style="color:#55d9ff;">Alice</h3>
+        <p>Qubit A</p>
+      </div>
+
+      <div style="font-size:30px;color:#55d9ff;">↔</div>
+
+      <div>
+        <div style="font-size:45px;">👨‍🔬</div>
+        <h3 style="color:#a78bfa;">Bob</h3>
+        <p>Qubit B</p>
+      </div>
+
+    </div>
+
+    <p style="color:#55d9ff;">
+      Entangled Quantum Pair
+    </p>
+
+  </div>
+
+  <h3>3. Bell State Mathematics</h3>
+
+  <div style="background:#10233e;padding:18px;border-radius:12px;text-align:center;">
+    <h2 style="color:#55d9ff;">
+      |Φ⁺⟩ = (|00⟩ + |11⟩) / √2
+    </h2>
+    <p>ఇది ఒక ప్రత్యేకమైన Entangled State.</p>
+  </div>
+
+  <h3>4. Measurement Results</h3>
+
+  <ul>
+    <li>00 వచ్చే అవకాశం: 50%</li>
+    <li>11 వచ్చే అవకాశం: 50%</li>
+    <li>01 వచ్చే అవకాశం: 0%</li>
+    <li>10 వచ్చే అవకాశం: 0%</li>
+  </ul>
+
+  <h3>5. Interactive Entanglement Lab</h3>
+
+  <p>
+    ఇప్పుడు Alice మరియు Bob Qubitsను ఒకే Measurement Basisలో
+    Measure చేస్తున్నట్లు Simulation చూద్దాం.
+  </p>
+
+  <div style="background:#0b1930;padding:20px;border-radius:15px;color:white;">
+
+    <div style="display:flex;justify-content:space-around;text-align:center;gap:10px;">
+
+      <div>
+        <div style="font-size:35px;">👩‍🔬</div>
+        <h3 style="color:#55d9ff;">Alice</h3>
+        <div id="qqeAlice" style="font-size:42px;font-weight:bold;">?</div>
+      </div>
+
+      <div>
+        <div style="font-size:35px;">👨‍🔬</div>
+        <h3 style="color:#a78bfa;">Bob</h3>
+        <div id="qqeBob" style="font-size:42px;font-weight:bold;">?</div>
+      </div>
+
+    </div>
+
+    <button onclick="qqeMeasure()" style="width:100%;margin-top:15px;">
+      Measure Both Qubits
+    </button>
+
+    <p id="qqeExplanation" style="text-align:center;color:#55d9ff;">
+      Button నొక్కి రెండు Qubits ఫలితాలు చూడండి.
+    </p>
+
+    <hr style="border-color:#345;margin:20px 0;">
+
+    <h3>Run Multiple Measurements</h3>
+
+    <button onclick="qqeRun(10)">10 Measurements</button>
+    <button onclick="qqeRun(100)">100 Measurements</button>
+    <button onclick="qqeRun(1000)">1000 Measurements</button>
+
+    <p>Total Measurements: <b id="qqeTotal">0</b></p>
+    <p>Both 0 (00): <b id="qqe00">0</b></p>
+    <p>Both 1 (11): <b id="qqe11">0</b></p>
+    <p>Different Results (01 or 10): <b id="qqeDifferent">0</b></p>
+
+    <p id="qqeSummary" style="color:#55d9ff;">
+      Simulation ప్రారంభించండి.
+    </p>
+
+    <button onclick="qqeReset()">Reset Lab</button>
+
+  </div>
+
+  <h3>6. Important Scientific Fact</h3>
+
+  <p>
+    Quantum Entanglement వల్ల రెండు Particles మధ్య
+    ప్రత్యేకమైన Correlations కనిపిస్తాయి.
+  </p>
+
+  <p>
+    అయితే దీని ద్వారా కాంతి వేగం కంటే వేగంగా
+    సమాచారాన్ని పంపించలేము.
+  </p>
+
+  <p style="color:#55d9ff;">
+    Remember: Entanglement is a Quantum Connection,
+    not a faster-than-light communication system.
+  </p>
+
+</section>
+
+<script>
+function qqeMeasure() {
+  const result = Math.random() < 0.5 ? 0 : 1;
+
+  document.getElementById("qqeAlice").textContent = result;
+  document.getElementById("qqeBob").textContent = result;
+
+  document.getElementById("qqeExplanation").textContent =
+    "Alice మరియు Bobకు ఒకే ఫలితం వచ్చింది: " + result;
+}
+
+function qqeRun(shots) {
+  let count00 = 0;
+  let count11 = 0;
+
+  for (let i = 0; i < shots; i++) {
+    const result = Math.random() < 0.5 ? 0 : 1;
+
+    if (result === 0) {
+      count00++;
+    } else {
+      count11++;
+    }
+  }
+
+  document.getElementById("qqeTotal").textContent = shots;
+  document.getElementById("qqe00").textContent = count00;
+  document.getElementById("qqe11").textContent = count11;
+  document.getElementById("qqeDifferent").textContent = 0;
+
+  document.getElementById("qqeSummary").textContent =
+    "00: " + (count00 / shots * 100).toFixed(1) +
+    "% | 11: " + (count11 / shots * 100).toFixed(1) +
+    "% | Different: 0%";
+}
+
+function qqeReset() {
+  document.getElementById("qqeAlice").textContent = "?";
+  document.getElementById("qqeBob").textContent = "?";
+  document.getElementById("qqeTotal").textContent = 0;
+  document.getElementById("qqe00").textContent = 0;
+  document.getElementById("qqe11").textContent = 0;
+  document.getElementById("qqeDifferent").textContent = 0;
+
+  document.getElementById("qqeExplanation").textContent =
+    "Button నొక్కి రెండు Qubits ఫలితాలు చూడండి.";
+
+  document.getElementById("qqeSummary").textContent =
+    "Simulation ప్రారంభించండి.";
+}
+</script>
+
 </main>
 </body>
 </html>
