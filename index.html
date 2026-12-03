@@ -61,10 +61,38 @@ footer{text-align:center;padding:35px 15px;border-top:1px solid #42e8ff30;color:
 </select>
 </header>
 
+
 <a href="quantum-quest-academy-30-lessons.html"
-   class="course-btn">
-   Explore Quantum Computing — 30 Lessons
+   class="quantum-glow-btn">
+  <span class="btn-icon">▶</span>
+  Explore Quantum Computing – 30 Lessons
+  <span class="btn-arrow">➜</span>
 </a>
+
+<style>
+.quantum-glow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 30px;
+  margin: 20px 0;
+  border-radius: 50px;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(100deg, #7928ff, #146dff, #00d9ff);
+  border: 2px solid #65eaff;
+  box-shadow: 0 0 15px #673bff, 0 0 35px #00cfff66;
+  transition: transform .25s, box-shadow .25s;
+}
+.quantum-glow-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 25px #8b5cff, 0 0 50px #00dfff99;
+}
+</style>
+
   <main>
 <div class="hero" id="home">
 <div class="eyebrow">THE FUTURE OF SCIENCE LEARNING</div>
