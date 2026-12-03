@@ -1,102 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quantum Quest Academy | Explore the Future</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quantum Quest Academy</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#050b19;--panel:#0c1930;--cyan:#42e8ff;--blue:#4389ff;--text:#f4f8ff;--muted:#a9bad3}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6;overflow-x:hidden}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-header{position:sticky;top:0;z-index:10;background:#071326eF;border-bottom:1px solid #42e8ff35;backdrop-filter:blur(15px);padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:800;color:var(--cyan)}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:#dceaff;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--cyan)}
-select{background:#102541;color:white;border:1px solid #42e8ff;border-radius:9px;padding:10px}
-.hero{min-height:610px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 7%;background:radial-gradient(ellipse at 50% 45%,#123c67aa,transparent 65%)}
-.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:12px;font-weight:bold;margin-bottom:20px}
-h1{font-size:clamp(38px,7vw,76px);line-height:1.12;max-width:950px}
-.gradient{background:linear-gradient(90deg,#fff,#42e8ff,#718bff);background-clip:text;color:transparent}
-.hero p{max-width:700px;color:var(--muted);font-size:18px;margin:24px 0 30px}
-.btn{display:inline-block;padding:14px 25px;border-radius:30px;background:linear-gradient(90deg,#42e8ff,#4389ff);color:#041020;font-weight:bold;text-decoration:none;border:0;cursor:pointer}
-.btn.secondary{background:transparent;color:var(--cyan);border:1px solid var(--cyan);margin-left:10px}
-section{padding:75px 7%}
-.section-head{text-align:center;margin-bottom:38px}
-.section-head h2{font-size:clamp(27px,4vw,42px)}
-.section-head p{color:var(--muted);margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:linear-gradient(145deg,#112847,#091426);border:1px solid #42e8ff35;border-radius:18px;padding:25px;transition:.3s}
-.card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 10px 35px #42e8ff20}
-.icon{font-size:38px}
-.card h3{margin:12px 0 8px}
-.card p{color:var(--muted);font-size:14px}
-.tag{display:inline-block;color:var(--cyan);font-size:12px;margin-top:15px}
-.lab{max-width:850px;margin:auto;text-align:center;background:linear-gradient(145deg,#102746,#091426);border:1px solid #42e8ff55;border-radius:24px;padding:35px}
-.qubit{font-size:70px;color:var(--cyan);margin:15px;text-shadow:0 0 25px #42e8ff}
-#qubitState{font-size:18px;color:var(--muted);margin:10px 0 20px}
-.lab button{margin:5px}
-footer{text-align:center;padding:35px 15px;border-top:1px solid #42e8ff30;color:var(--muted)}
-@media(max-width:600px){header{justify-content:center}nav{justify-content:center;gap:14px}.hero{min-height:540px}.btn.secondary{margin:12px 0 0}}
-</style>
-</head>
-<body>
-<canvas id="stars"></canvas>
-
-<header>
-<div class="logo">⚛️ Quantum Quest Academy</div>
-<nav>
-<a href="#home" id="navHome">Home</a>
-<a href="#courses" id="navCourses">Courses</a>
-<a href="#lab" id="navLab">Quantum Lab</a>
-</nav>
-<select id="language" aria-label="Select language">
-<option value="en">English</option>
-<option value="te">తెలుగు</option>
-<option value="hi">हिन्दी</option>
-<option value="ta">தமிழ்</option>
-<option value="kn">ಕನ್ನಡ</option>
-<option value="ml">മലയാളം</option>
-</select>
-</header>
-
-
-<a href="quantum-quest-academy-30-lessons.html"
-   class="quantum-glow-btn">
-  <span class="btn-icon">▶</span>
-  Explore Quantum Computing – 30 Lessons
-  <span class="btn-arrow">➜</span>
-</a>
-
-<style>
-.quantum-glow-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 18px 30px;
-  margin: 20px 0;
-  border-radius: 50px;
-  color: white;
-  font-size: 18px;
-  font-weight: 700;
-  text-decoration: none;
-  background: linear-gradient(100deg, #7928ff, #146dff, #00d9ff);
-  border: 2px solid #65eaff;
-  box-shadow: 0 0 15px #673bff, 0 0 35px #00cfff66;
-  transition: transform .25s, box-shadow .25s;
-}
-.quantum-glow-btn:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 0 25px #8b5cff, 0 0 50px #00dfff99;
-}
-</style>
-
-  <main>
-<div class="hero" id="home">
-<div class="eyebrow">THE FUTURE OF SCIENCE LEARNING</div>
-<h1 id="heading">Explore the <span class="gradient">Unknown Universe</span></h1>
-<p id="intro">Enter a world of adventure, mystery and discovery. Learn tomorrow's science through stories, experiments and interactive experiences.</p>
-<div>
-<a href="#courses" class="btn" id="explore">Explore Courses</a>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:#050b19;color:#f4f8ff;font:16px/1.6 Arial;overflow-x:hidden}#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header{position:sticky;top:0;z-index:5;background:#071326ee;border-bottom:1px solid #42e8ff35;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.logo{font-weight:800;font-size:20px;color:#42e8ff}nav{display:flex;gap:22px}nav a{color:#dceaff;text-decoration:none}nav a:hover{color:#42e8ff}
+select{background:#102541;color:white;border:1px solid #42e8ff;border-radius:9px;padding:9px}.hero{min-height:570px;padding:75px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,#123c67aa,transparent 65%)}.eyebrow{color:#42e8ff;letter-spacing:4px;font-size:12px;font-weight:bold;margin-bottom:20px}h1{font-size:clamp(38px,7vw,76px);line-height:1.12;max-width:950px}.gradient{background:linear-gradient(90deg,#fff,#42e8ff,#718bff);background-clip:text;color:transparent}.hero p{max-width:700px;color:#a9bad3;font-size:18px;margin:24px 0 30px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 25px;border-radius:30px;background:linear-gradient(90deg,#42e8ff,#4389ff);color:#041020;font-weight:bold;text-decoration:none;border:0;cursor:pointer}.secondary{background:transparent;color:#42e8ff;border:1px solid #42e8ff}.glow{display:inline-flex;gap:12px;align-items:center;justify-content:center;padding:17px 28px;margin:12px 0;border-radius:50px;color:white;font-size:clamp(14px,2vw,18px);font-weight:bold;text-decoration:none;background:linear-gradient(100deg,#7928ff,#146dff,#00d9ff);border:2px solid #65eaff;box-shadow:0 0 15px #673bff,0 0 35px #00cfff66;transition:.25s}.glow:hover{transform:translateY(-3px);box-shadow:0 0 25px #8b5cff,0 0 50px #00dfff99}
+section{padding:75px 7%}.head{text-align:center;margin-bottom:38px}.head h2{font-size:clamp(27px,4vw,42px)}.head p{color:#a9bad3;margin-top:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.card{background:linear-gradient(145deg,#112847,#091426);border:1px solid #42e8ff35;border-radius:18px;padding:25px;transition:.3s;display:flex;flex-direction:column;align-items:flex-start}.card:hover{transform:translateY(-6px);border-color:#42e8ff;box-shadow:0 10px 35px #42e8ff20}.icon{font-size:38px}.card h3{margin:12px 0 8px}.card p{color:#a9bad3;font-size:14px}.tag{color:#42e8ff;font-size:12px;margin:15px 0}.card .btn{margin-top:auto}.disabled{opacity:.55;background:#23344d;color:#c0cce0;cursor:default}
+.lab{max-width:850px;margin:auto;text-align:center;background:linear-gradient(145deg,#102746,#091426);border:1px solid #42e8ff55;border-radius:24px;padding:35px}.qubit{font-size:70px;color:#42e8ff;margin:15px;text-shadow:0 0 25px #42e8ff}#state{color:#a9bad3;margin:10px 0 20px}.lab button{margin:5px}footer{text-align:center;padding:35px 15px;border-top:1px solid #42e8ff30;color:#a9bad3}@media(max-width:600px){header{justify-content:center}nav{gap:14px;flex-wrap:wrap;justify-content:center}.hero{min-height:520px}}
+</style></head><body><canvas id="stars"></canvas>
+<header><div class="logo">⚛️ Quantum Quest Academy</div><nav><a href="#home">Home</a><a href="#courses">Courses</a><a href="#lab">Quantum Lab</a></nav><select aria-label="Language"><option>English</option><option>తెలుగు</option><option>हिन्दी</option><option>தமிழ்</option><option>ಕನ್ನಡ</option><option>മലയാളം</option></select></header>
+<main><div class="hero" id="home"><div class="eyebrow">THE FUTURE OF SCIENCE LEARNING</div><h1>Explore the <span class="gradient">Unknown Universe</span></h1><p>Enter a world of adventure, mystery and discovery. Learn tomorrow's science through stories, experiments and interactive experiences.</p><a class="glow" href="quantum-quest-academy-30-lessons.html">▶ Explore Quantum Computing – 30 Lessons ➜</a><a class="btn secondary" href="#courses">Explore All Courses ↓</a></div>
+<section id="courses"><div class="head"><div class="eyebrow">LEARN · EXPLORE · CREATE</div><h2>Explore Our Courses</h2><p>Choose a learning journey. More subjects are being developed.</p></div><div class="grid">
+<article class="card"><div class="icon">⚛️</div><h3>Quantum Computing</h3><p>Start with the basics and explore qubits, superposition, entanglement and quantum ideas in 30 guided lessons.</p><div class="tag">30 LESSONS · BEGINNER FRIENDLY</div><a class="btn" href="quantum-quest-academy-30-lessons.html">Start Learning →</a></article>
+<article class="card"><div class="icon">🤖</div><h3>Artificial Intelligence</h3><p>Discover how machine learning finds patterns and how AI is used in everyday life.</p><div class="tag">COURSE IN DEVELOPMENT</div><span class="btn disabled">Coming Soon</span></article>
+<article class="card"><div class="icon">🚀</div><h3>Space Science</h3><p>Explore planets, stars, galaxies, missions and mysteries scientists investigate.</p><div class="tag">COURSE IN DEVELOPMENT</div><span class="btn disabled">Coming Soon</span></article>
+<article class="card"><div class="icon">🦾</div><h3>Robotics</h3><p>Learn about sensors, movement, automation and the components that make robots work.</p><div class="tag">COURSE IN DEVELOPMENT</div><span class="btn disabled">Coming Soon</span></article>
+</div></section>
+<section id="lab"><div class="head"><div class="eyebrow">INTERACTIVE EXPLORATION</div><h2>Quantum Lab</h2><p>A simple state-toggle illustration—not a physical quantum simulation.</p></div><div class="lab"><div class="qubit" id="qubit">|0⟩</div><div id="state">Illustration state: 0</div><button class="btn" id="flip">Flip Display State</button><button class="btn secondary" id="reset">Reset</button></div></section></main>
+<footer>© 2026 Quantum Quest Academy · One World. Many Languages. Unlimited Discovery.</footer>
+<script>
+let bit=0;const q=document.getElementById('qubit'),st=document.getElementById('state');function show(){q.textContent=bit?'|1⟩':'|0⟩';st.textContent='Illustration state: '+bit}document.getElementById('flip').onclick=()=>{bit=1-bit;show()};document.getElementById('reset').onclick=()=>{bit=0;show()};
+const c=document.getElementById('stars'),ctx=c.getContext('2d');let stars=[];function resize(){c.width=innerWidth;c.height=innerHeight;stars=Array.from({length:100},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.2,a:Math.random()*.6+.15}))}function draw(){ctx.clearRect(0,0,c.width,c.height);stars.forEach(s=>{ctx.fillStyle='rgba(120,210,255,'+s.a+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
+</script></body></html>
