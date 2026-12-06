@@ -110,3 +110,16 @@ end $$;
 
 -- Do not expose service_role keys in browser code. Use only the project's public anon key
 -- with RLS enforced, or a trusted server for privileged operations.
+
+-- Encrypted-in-transit authenticated cloud snapshot for the existing localStorage MVP.
+-- RLS ensures each signed-in user can read/write only their own snapshot.
+create table if not exists public.hostel_snapshots (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  payload jsonb not null,
+  updated_at timestamptz not null default now(),
+  constraint snapshot_payload_object check (jsonb_typeof(payload) = 'object')
+);
+alter table public.hostel_snapshots enable row level security;
+drop policy if exists "users manage own hostel snapshot" on public.hostel_snapshots;
+create policy "users manage own hostel snapshot" on public.hostel_snapshots
+for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
