@@ -123,3 +123,31 @@ alter table public.hostel_snapshots enable row level security;
 drop policy if exists "users manage own hostel snapshot" on public.hostel_snapshots;
 create policy "users manage own hostel snapshot" on public.hostel_snapshots
 for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Referential integrity: prevent records from linking to a different building's room/student.
+-- Idempotent constraint creation for repeated SQL Editor runs.
+do $$
+begin
+ if not exists(select 1 from pg_constraint where conname='rooms_id_building_unique') then
+  alter table public.rooms add constraint rooms_id_building_unique unique(id,building_id);
+ end if;
+ if not exists(select 1 from pg_constraint where conname='students_id_building_unique') then
+  alter table public.students add constraint students_id_building_unique unique(id,building_id);
+ end if;
+ if not exists(select 1 from pg_constraint where conname='students_room_same_building_fk') then
+  alter table public.students add constraint students_room_same_building_fk
+   foreign key(room_id,building_id) references public.rooms(id,building_id);
+ end if;
+ if not exists(select 1 from pg_constraint where conname='payments_student_same_building_fk') then
+  alter table public.fee_payments add constraint payments_student_same_building_fk
+   foreign key(student_id,building_id) references public.students(id,building_id) on delete cascade;
+ end if;
+ if not exists(select 1 from pg_constraint where conname='attendance_student_same_building_fk') then
+  alter table public.attendance add constraint attendance_student_same_building_fk
+   foreign key(student_id,building_id) references public.students(id,building_id) on delete cascade;
+ end if;
+ if not exists(select 1 from pg_constraint where conname='reservations_room_same_building_fk') then
+  alter table public.reservations add constraint reservations_room_same_building_fk
+   foreign key(room_id,building_id) references public.rooms(id,building_id) on delete cascade;
+ end if;
+end $$;
