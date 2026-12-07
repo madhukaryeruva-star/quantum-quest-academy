@@ -41,7 +41,16 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align
    if(!ready){
      const {data,error}=await sb.from("hostel_snapshots").select("payload").eq("user_id",cloudUser.id).maybeSingle();
      if(error){err.textContent="Could not load private cloud snapshot: "+error.message;return}
+     // Isolate browser-local records when changing admin accounts; archive before touching app keys.
+     const ownerKey="hd-cloud-owner",previousOwner=localStorage.getItem(ownerKey);
+     const needsIsolation=(previousOwner&&previousOwner!==cloudUser.id)||(!previousOwner&&!!data?.payload);
+     if(needsIsolation){
+       const backup=snapshot();
+       if(Object.keys(backup).length){try{localStorage.setItem("hd-local-backup-"+Date.now(),JSON.stringify({owner:previousOwner||"unassigned",savedAt:new Date().toISOString(),payload:backup}))}catch(e){err.textContent="Local backup failed; sign-in paused to protect records: "+e.message;return}}
+       keys.forEach(k=>localStorage.removeItem(k));
+     }
      if(data?.payload){keys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(data.payload,k))localStorage.setItem(k,data.payload[k])})}
+     localStorage.setItem(ownerKey,cloudUser.id);
      sessionStorage.setItem("hd-cloud-ready",cloudUser.id);
      location.reload();return;
    }
